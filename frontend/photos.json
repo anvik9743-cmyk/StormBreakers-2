@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "name": "Main Library",
+    "description": "Central Library - Your gateway to knowledge with extensive collection of books, journals, and digital resources.",
+    "imageUrl": "https://images.unsplash.com/photo-150784272343-583f20270319?w=400&h=300&fit=crop",
+    "category": "academic"
+  },
+  {
+    "id": 2,
+    "name": "Computer Lab",
+    "description": "State-of-the-art computing facility with latest computers and software for research and development.",
+    "imageUrl": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&h=300&fit=crop",
+    "category": "academic"
+  },
+  {
+    "id": 3,
+    "name": "Main Cafeteria",
+    "description": "Delicious dining experience with variety of cuisines serving healthy and tasty meals.",
+    "imageUrl": "https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=400&h=300&fit=crop",
+    "category": "dining"
+  },
+  {
+    "id": 4,
+    "name": "Sports Complex",
+    "description": "Modern gymnasium and sports facilities for fitness and recreational activities.",
+    "imageUrl": "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&h=300&fit=crop",
+    "category": "recreation"
+  },
+  {
+    "id": 5,
+    "name": "Boys Hostel Block A",
+    "description": "Comfortable residential accommodation with modern amenities for students.",
+    "imageUrl": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=400&h=300&fit=crop",
+    "category": "residence"
+  },
+  {
+    "id": 6,
+    "name": "CSE Department",
+    "description": "Computer Science & Engineering - Leading innovation in software and technology development.",
+    "imageUrl": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&h=300&fit=crop",
+    "category": "academic"
+  },
+  {
+    "id": 7,
+    "name": "ECE Department",
+    "description": "Electronics & Communication Engineering - Advancing communication technology.",
+    "imageUrl": "https://images.unsplash.com/photo-1573921613715-c0aab297acac?w=400&h=300&fit=crop",
+    "category": "academic"
+  },
+  {
+    "id": 8,
+    "name": "Medical Center",
+    "description": "Campus Medical Center - Providing quality healthcare for students and staff.",
+    "imageUrl": "https://images.unsplash.com/photo-1576091160550-112173f7f869?w=400&h=300&fit=crop",
+    "category": "admin"
+  }
+]

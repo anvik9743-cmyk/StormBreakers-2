@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Navigator</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Leaflet Routing Machine CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css" />
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- E-commerce Style Top Navigation -->
+    <nav class="top-nav">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">
+                <i class="fas fa-map-marked-alt"></i> Campus Navigator
+            </a>
+            <div class="nav-search">
+                <input type="text" placeholder="Search campus..." id="nav-search-input">
+                <button type="submit" aria-label="Search">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active" data-page="home">Home</a></li>
+                <li><a href="#map" class="nav-link" data-page="map">Map</a></li>
+                <li><a href="#history" class="nav-link" data-page="history">History</a></li>
+                <li><a href="#about" class="nav-link" data-page="about">About</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button aria-label="Menu" title="Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <button aria-label="Notifications" title="Notifications">
+                    <i class="fas fa-bell"></i>
+                </button>
+                <div class="profile" title="Profile">U</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Real-time Location Banner -->
+    <div id="location-banner" style="
+        background: linear-gradient(135deg, rgba(66, 133, 244, 0.95), rgba(30, 136, 229, 0.95));
+        padding: 12px 20px;
+        color: white;
+        text-align: center;
+        font-size: 13px;
+        display: none;
+        border-bottom: 2px solid rgba(66, 133, 244, 0.5);
+        z-index: 500;
+    ">
+        <i class="fas fa-location-dot" style="margin-right: 8px; animation: pulse 1.5s infinite;"></i>
+        <strong>Your location is being tracked on map</strong> • Click "My Location" button to update
+    </div>
+
+    <!-- PAGE: HOME -->
+    <div id="home-page" class="page active">
+        <div class="home-container">
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <div class="hero-content">
+                    <h1>Welcome to Campus Navigator</h1>
+                    <p>Discover every corner of Government Engineering College, Hassan</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="navigateTo('map')">
+                            <i class="fas fa-map"></i> Explore Map
+                        </button>
+                        <button class="btn btn-secondary" onclick="navigateTo('history')">
+                            <i class="fas fa-history"></i> Your History
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Photo Gallery Section -->
+            <section class="gallery-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-images"></i> Explore Our Campus</h2>
+                    <p>Photo gallery of college buildings and facilities</p>
+                </div>
+                <div class="photo-gallery" id="photo-gallery">
+                    <!-- Photos will be loaded here by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Quick Stats Section -->
+            <section class="stats-section">
+                <div class="stat-card">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">Buildings</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">Categories</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Available</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Coverage</div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section class="features-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-star"></i> Why Campus Navigator?</h2>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-map-location-dot"></i>
+                        <h3>Accurate Mapping</h3>
+                        <p>Precise satellite imagery with real-time GPS tracking of all campus locations.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-route"></i>
+                        <h3>Smart Directions</h3>
+                        <p>Get turn-by-turn directions and walking time estimates between any two buildings.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-search"></i>
+                        <h3>Easy Search</h3>
+                        <p>Search buildings by name, category, or use voice search for quick navigation.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-image"></i>
+                        <h3>Photo Search</h3>
+                        <p>Upload a photo to find buildings and locations on our campus.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- PAGE: MAP -->
+    <div id="map-page" class="page">
+        <div class="container">
+            <div class="main-layout">
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <!-- College Location Badge -->
+                    <div class="location-badge">
+                        <i class="fas fa-map-pin"></i> 
+                        Government Engineering College, Hassan
+                        <br><small style="font-size: 12px; opacity: 0.9;">Dairy Circle, Katihalli | 573201</small>
+                    </div>
+
+                    <div class="search-section">
+                        <label for="search-input" class="sr-only">Search campus</label>
+                        <div class="search-box" role="search">
+                            <i aria-hidden="true">🔎</i>
+                            <input id="search-input" type="search" placeholder="Search buildings, services or upload a photo" autocomplete="off" />
+                            <div class="search-actions" aria-hidden="false">
+                                <button id="photo-btn" class="action-btn" title="Upload photo" aria-label="Upload photo">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </button>
+                                <input id="photo-input" class="file-input" type="file" accept="image/*" capture="environment" />
+                                <button id="mic-btn" class="action-btn mic" title="Voice search" aria-pressed="false" aria-label="Voice search">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 1v11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 11a7 7 0 0 1-14 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="image-preview" class="image-preview" aria-live="polite" hidden>
+                            <img id="preview-img" src="" alt="Selected photo preview">
+                            <button id="use-photo" class="action-btn" title="Search using this photo" aria-label="Search using this photo">Use</button>
+                            <button id="remove-photo" class="action-btn" title="Remove photo" aria-label="Remove photo">×</button>
+                        </div>
+                    </div>
+
+                    <div class="features-section">
+                        <h3><i class="fas fa-list"></i> Quick Access</h3>
+                        <div class="feature-buttons">
+                            <button class="feature-btn" data-filter="all">
+                                <i class="fas fa-globe"></i> All Buildings
+                            </button>
+                            <button class="feature-btn" data-filter="academic">
+                                <i class="fas fa-book"></i> Academic
+                            </button>
+                            <button class="feature-btn" data-filter="dining">
+                                <i class="fas fa-utensils"></i> Dining
+                            </button>
+                            <button class="feature-btn" data-filter="residence">
+                                <i class="fas fa-bed"></i> Residence
+                            </button>
+                            <button class="feature-btn" data-filter="recreation">
+                                <i class="fas fa-dumbbell"></i> Recreation
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="info-section" id="info-section">
+                        <h3><i class="fas fa-info-circle"></i> Information</h3>
+                        <p class="info-text">Click on a marker to view building details</p>
+                    </div>
+
+                    <div class="directions-section">
+                        <h3><i class="fas fa-directions"></i> Directions</h3>
+                        <div class="directions-controls">
+                            <select id="from-select">
+                                <option value="">Select starting point...</option>
+                            </select>
+                            <select id="to-select">
+                                <option value="">Select destination...</option>
+                            </select>
+                            <button id="get-directions" class="directions-btn">
+                                <i class="fas fa-route"></i> Get Directions
+                            </button>
+                            <button id="clear-directions" class="directions-btn secondary">
+                                <i class="fas fa-times"></i> Clear
+                            </button>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Map Container -->
+                <div class="map-container">
+                    <div id="map"></div>
+                    <div class="map-legend">
+                        <div class="legend-item">
+                            <i class="fas fa-book legend-icon academic"></i>
+                            <span>Academic</span>
+                        </div>
+                        <div class="legend-item">
+                            <i class="fas fa-utensils legend-icon dining"></i>
+                            <span>Dining</span>
+                        </div>
+                        <div class="legend-item">
+                            <i class="fas fa-bed legend-icon residence"></i>
+                            <span>Residence</span>
+                        </div>
+                        <div class="legend-item">
+                            <i class="fas fa-dumbbell legend-icon recreation"></i>
+                            <span>Recreation</span>
+                        </div>
+                        <div class="legend-item">
+                            <i class="fas fa-laptop legend-icon admin"></i>
+                            <span>Administrative</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE: HISTORY -->
+    <div id="history-page" class="page">
+        <div class="history-container">
+            <div class="history-header">
+                <h1><i class="fas fa-history"></i> Search History</h1>
+                <p>Your previously searched locations</p>
+            </div>
+
+            <div class="history-controls">
+                <button class="btn btn-danger" id="clear-history-btn">
+                    <i class="fas fa-trash"></i> Clear All History
+                </button>
+                <div class="history-stats" id="history-stats">
+                    <span id="history-count">0 searches</span>
+                </div>
+            </div>
+
+            <div class="history-content">
+                <div id="history-list" class="history-list">
+                    <!-- History items will be loaded here -->
+                </div>
+                <div id="empty-history" class="empty-state" style="display: none;">
+                    <i class="fas fa-inbox"></i>
+                    <p>No search history yet</p>
+                    <small>Your searches will appear here</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE: ABOUT -->
+    <div id="about-page" class="page">
+        <div class="about-container">
+            <div class="about-header">
+                <h1>About Campus Navigator</h1>
+                <p>Your Complete Campus Companion</p>
+            </div>
+
+            <div class="about-content">
+                <section class="about-section">
+                    <h2>About Us</h2>
+                    <p>Campus Navigator is a comprehensive solution designed to help students, staff, and visitors navigate Government Engineering College, Hassan with ease. Our application combines satellite mapping, GPS tracking, and intelligent search to make campus exploration simple and efficient.</p>
+                </section>
+
+                <section class="about-section">
+                    <h2>Features</h2>
+                    <ul class="about-list">
+                        <li><strong>Satellite Mapping:</strong> High-resolution satellite imagery for accurate building identification</li>
+                        <li><strong>GPS Tracking:</strong> Real-time location tracking with my location feature</li>
+                        <li><strong>Turn-by-Turn Directions:</strong> Smart routing between any two campus buildings</li>
+                        <li><strong>Search History:</strong> Keep track of your searches for quick access</li>
+                        <li><strong>Voice Search:</strong> Search buildings using voice commands</li>
+                        <li><strong>Photo Search:</strong> Upload photos to find locations</li>
+                    </ul>
+                </section>
+
+                <section class="about-section">
+                    <h2>College Information</h2>
+                    <div class="college-info">
+                        <p><strong>Name:</strong> Government Engineering College, Hassan</p>
+                        <p><strong>Location:</strong> Dairy Circle, Katihalli, Hassan - 573201</p>
+                        <p><strong>Phone:</strong> +91 81722 40150</p>
+                        <p><strong>Founded:</strong> 1998</p>
+                    </div>
+                </section>
+
+                <section class="about-section">
+                    <h2>Support</h2>
+                    <p>For any issues or suggestions, please contact our support team. We're here to help make your campus experience better!</p>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- Leaflet Routing Machine JS -->
+    <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.umd.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="navigation.js" defer></script>
+    <script src="pages.js" defer></script>
+    <script src="gallery.js" defer></script>
+    <script src="history.js" defer></script>
+    <script src="script.js" defer></script>
+    <script src="search.js" defer></script>
+</body>
+</html>
